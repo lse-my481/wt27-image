@@ -8,10 +8,10 @@ Docker Desktop must be running. `README.md` explains what the image holds and wh
 
 ## 1. Build
 
-Go to this folder:
+Go to your copy of this repository:
 
 ```bash
-cd ~/Dropbox/Teaching/MY481-WT27/_deploy/wt27-image
+cd wt27-image
 ```
 
 Build the image and name it `wt27-image`:

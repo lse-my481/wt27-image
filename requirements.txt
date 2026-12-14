@@ -1,16 +1,8 @@
 # The Python packages in the MY481 student image.
 #
-# The instructors' image adds packages of its own
-# (../wt27-image-instructors/requirements.txt). An instructor making a local
-# venv on a laptop installs from both files. From the course folder, with the
-# venv active:
-#
-#   python -m pip install -r _deploy/wt27-image/requirements.txt -r _deploy/wt27-image-instructors/requirements.txt
-#
-# The course folder's own requirements.txt, which laptops used before, was
-# archived on 14 Dec 2026 (_archive/2026-12-14/). Culled the same day: the
-# packages MY481 had copied from MY472's list for maps, extra plotting
-# libraries, Google sign-in, Selenium, word clouds and gensim.
+# The instructors' image adds packages of its own (requirements.txt in the
+# private wt27-image-instructors repository). An instructor making a local
+# venv on a laptop installs from both files.
 
 # ---------------------------------------------------------------------------- #
 # Notebooks and Quarto

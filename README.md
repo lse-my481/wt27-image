@@ -17,7 +17,7 @@ The commands for building, running, rebuilding and deleting are in `QUICKSTART.m
 - `Dockerfile`: the recipe. Each step adds one thing to the image.
 - `requirements.txt`: the Python packages installed in the image. An instructor making a
   local venv on a laptop installs from it and from the instructors' image's
-  `requirements.txt` together (`_deploy/wt27-image-instructors/README.md`).
+  `requirements.txt` together (see the `wt27-image-instructors` repository).
 - `opencode.json`: opencode's permission rules.
 - `opencode-with-key`: a short script installed as the `opencode` command. It gives opencode
   the stored OpenRouter key, then starts it.
@@ -35,7 +35,7 @@ zone is London.
 
 ### Quarto
 
-Quarto 1.11.9, the same version as on RH's Mac, so that documents render the same way. The
+Quarto 1.11.9, the same version the instructors use, so that documents render the same way. The
 image has no TeX, so Quarto renders to HTML but not to PDF. The instructors' image adds TeX.
 
 ### opencode
@@ -64,8 +64,7 @@ does not undo a `deny` in `/etc/opencode/opencode.json`.
 ### opencode's default model
 
 The same file sets opencode's default model to `openai/gpt-oss-20b`, through OpenRouter. It
-is the cheapest model that passed the course's tool-call test (`ADMIN.md`, section 4, in the
-course folder). Without a default, opencode starts with the first model on its list, which
+is the cheapest model that passed the course's tool-call test. Without a default, opencode starts with the first model on its list, which
 can be one of the most expensive. Students can still choose another model inside opencode.
 
 The image also sets `OPENCODE_DISABLE_FREE_MODELS=1`, which hides opencode's own free
@@ -148,8 +147,8 @@ on GitHub and set its settings.
 
 ## The instructors' image
 
-The teaching team's image is built on top of this one (`_deploy/wt27-image-instructors` in
-the course folder). It adds TeX and the slide fonts, Claude Code, Codex and three Python
+The teaching team's image is built on top of this one (the private `wt27-image-instructors`
+repository). It adds TeX and the slide fonts, Claude Code, Codex and three Python
 packages. Its `Dockerfile` starts from the local build named `wt27-image`, so build this
 image first. A change here therefore changes the instructors' image at its next build, and
 opencode has the same version and the same rules in both.

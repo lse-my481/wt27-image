@@ -2,8 +2,8 @@
 # opencode. Published as ghcr.io/lse-my481/wt27-image by the GitHub Action in
 # .github/workflows/publish.yml when a version tag (v1, v2, ...) is pushed.
 #
-# The instructors' image (_deploy/wt27-image-instructors in the course folder)
-# is built on top of this one. It adds TeX and the slide fonts, Claude Code
+# The instructors' image (the private wt27-image-instructors repository) is
+# built on top of this one. It adds TeX and the slide fonts, Claude Code
 # and Codex, and three packages students do not use. A change here therefore
 # changes the instructors' image too, at its next build.
 
@@ -29,7 +29,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Quarto
 # ---------------------------------------------------------------------------- #
 
-# Keep in step with RH's Mac, so renders match. 1.11.9 was the latest release
+# Keep in step with the instructors' Quarto, so renders match. 1.11.9 was the latest release
 # on 11 Dec 2026. With no TeX in this image, Quarto renders to HTML but not to
 # PDF.
 ARG QUARTO_VERSION=1.11.9
@@ -74,8 +74,8 @@ RUN python -m venv /opt/venv \
 # does not rerun it.
 #
 # The same file sets the default model to openai/gpt-oss-20b through
-# OpenRouter: the cheapest model that passed the course's tool-call test
-# (ADMIN.md, section 4). Without it, opencode picks the first model on its
+# OpenRouter: the cheapest model that passed the course's tool-call test.
+# Without it, opencode picks the first model on its
 # list, which can be one of the most expensive.
 COPY --chmod=0444 opencode.json /etc/opencode/opencode.json
 # COPY --chmod also gives the directory it creates mode 0444, which `student`
