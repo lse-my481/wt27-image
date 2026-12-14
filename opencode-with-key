@@ -1,0 +1,19 @@
+#!/bin/sh
+# Start opencode with the OpenRouter key.
+#
+# opencode reads the key from the variable OPENROUTER_API_KEY. If that variable
+# is not set already, this script fills it from the key stored with
+#
+#   keyring set my481 openrouter
+#
+# and then starts opencode. The key is not printed. The image installs this
+# script as the `opencode` command.
+
+if [ -z "$OPENROUTER_API_KEY" ]; then
+    key="$(/opt/venv/bin/keyring get my481 openrouter 2>/dev/null)"
+    if [ -n "$key" ]; then
+        export OPENROUTER_API_KEY="$key"
+    fi
+fi
+
+exec /usr/local/bin/opencode "$@"
