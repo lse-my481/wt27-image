@@ -1,0 +1,11 @@
+# /etc/codex/requirements.toml: rules for Codex that a user's own settings cannot undo.
+# The same four Git rules as opencode.json. A rule here may only ask ("prompt") or
+# refuse ("forbidden"); the most restrictive matching rule wins.
+
+[rules]
+prefix_rules = [
+  { pattern = [{ token = "git" }, { token = "fetch" }], decision = "prompt" },
+  { pattern = [{ token = "git" }, { token = "pull" }], decision = "prompt" },
+  { pattern = [{ token = "git" }, { token = "push" }], decision = "forbidden" },
+  { pattern = [{ token = "git" }, { token = "reset" }, { token = "--hard" }], decision = "forbidden" },
+]

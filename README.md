@@ -21,6 +21,8 @@ The commands for building, running, rebuilding and deleting are in `QUICKSTART.m
 - `opencode.json`: opencode's permission rules.
 - `opencode-with-key`: a short script installed as the `opencode` command. It gives opencode
   the stored OpenRouter key, then starts it.
+- `claude-managed-settings.json`, `codex-requirements.toml` and `codex-config.toml`: the
+  permission rules and defaults for Claude Code and Codex (since v2).
 - `.github/workflows/publish.yml`: the GitHub Action that builds the image and publishes it
   when a version tag is pushed.
 - `QUICKSTART.md`: commands for the teaching team.
@@ -70,6 +72,30 @@ can be one of the most expensive. Students can still choose another model inside
 The image also sets `OPENCODE_DISABLE_FREE_MODELS=1`, which hides opencode's own free
 models. They need no key, and the course has not checked who makes them (it uses no Chinese
 models).
+
+### Claude Code and Codex
+
+Since v2 the image also has Claude Code (`claude`, npm package `@anthropic-ai/claude-code`) and
+Codex (`codex`, npm package `@openai/codex`), the latest versions at the time of the build.
+Students sign in to each with **their own account** (RH, 15 Dec 2026). The course's OpenRouter
+key is not used by either, and their use is not paid for by the course.
+
+Both get the same four Git rules as opencode, in read-only system files that a student's own
+settings cannot undo:
+
+- Claude Code: `claude-managed-settings.json`, copied to
+  `/etc/claude-code/managed-settings.json`. It allows commands, edits and web fetches without
+  asking, asks before `git fetch` and `git pull`, refuses `git push` and `git reset --hard`,
+  and turns off the mode that skips all permission checks
+  (`disableBypassPermissionsMode`).
+- Codex: `codex-requirements.toml`, copied to `/etc/codex/requirements.toml`, holds the four
+  rules. Codex lets such a file only ask or refuse. `codex-config.toml`, copied to
+  `/etc/codex/config.toml`, sets the defaults: no sandbox of Codex's own, and no prompts
+  apart from the rules. A student's own `~/.codex/config.toml` can change those defaults,
+  but not the rules.
+
+As with opencode, these rules are guardrails, and the container is the boundary. The rule
+formats were taken from Anthropic's and OpenAI's documentation on 15 Dec 2026.
 
 ### Python
 
@@ -148,7 +174,9 @@ on GitHub and set its settings.
 ## The instructors' image
 
 The teaching team's image is built on top of this one (the private `wt27-image-instructors`
-repository). It adds TeX and the slide fonts, Claude Code, Codex and three Python
-packages. Its `Dockerfile` starts from the local build named `wt27-image`, so build this
-image first. A change here therefore changes the instructors' image at its next build, and
-opencode has the same version and the same rules in both.
+repository). It adds TeX and the slide fonts, settings that turn off Claude Code's and
+Codex's permission prompts (it replaces this image's files for them, and removes
+`/etc/codex/requirements.toml`), and three Python packages. Its `Dockerfile` starts from
+the local build named `wt27-image`, so build this image first. A change here therefore
+changes the instructors' image at its next build, and opencode has the same version and the
+same rules in both.

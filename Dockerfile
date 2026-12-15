@@ -1,10 +1,11 @@
-# The MY481 student image: Python with the course packages, Quarto, Git and
-# opencode. Published as ghcr.io/lse-my481/wt27-image by the GitHub Action in
+# The MY481 student image: Python with the course packages, Quarto, Git,
+# opencode, Claude Code and Codex. Published as ghcr.io/lse-my481/wt27-image by the GitHub Action in
 # .github/workflows/publish.yml when a version tag (v1, v2, ...) is pushed.
 #
 # The instructors' image (the private wt27-image-instructors repository) is
-# built on top of this one. It adds TeX and the slide fonts, Claude Code
-# and Codex, and three packages students do not use. A change here therefore
+# built on top of this one. It adds TeX and the slide fonts, settings that
+# turn off Claude Code's and Codex's permission prompts, and three packages
+# students do not use. A change here therefore
 # changes the instructors' image too, at its next build.
 
 FROM python:3.13-slim-trixie
@@ -85,6 +86,27 @@ RUN chmod 0755 /etc/opencode
 # Hide opencode's own free models. They need no key, and the course has not
 # checked who makes them (it uses no Chinese models).
 ENV OPENCODE_DISABLE_FREE_MODELS=1
+
+# ---------------------------------------------------------------------------- #
+# Claude Code and Codex
+# ---------------------------------------------------------------------------- #
+
+# Students sign in to each with their own account (RH): the course key is not
+# used. "latest" means whatever was current when the image was built.
+# This step comes after the Python step so that adding it does not rerun that.
+RUN npm install -g @anthropic-ai/claude-code @openai/codex \
+ && npm cache clean --force
+
+# The same four Git rules as opencode's, in read-only system files that a
+# student's own settings cannot undo. Claude Code reads managed settings from
+# /etc/claude-code; Codex reads requirements.toml (rules) and config.toml
+# (defaults) from /etc/codex. The instructors' image replaces these with its own.
+COPY --chmod=0444 claude-managed-settings.json /etc/claude-code/managed-settings.json
+COPY --chmod=0444 codex-requirements.toml /etc/codex/requirements.toml
+COPY --chmod=0444 codex-config.toml /etc/codex/config.toml
+# COPY --chmod also gives the directories it creates mode 0444. Make them
+# searchable; the files stay read-only.
+RUN chmod 0755 /etc/claude-code /etc/codex
 
 # ---------------------------------------------------------------------------- #
 # The OpenRouter key

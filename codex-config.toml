@@ -1,0 +1,6 @@
+# /etc/codex/config.toml: Codex's defaults in the course container. A user's own
+# ~/.codex/config.toml can change them; the Git rules in requirements.toml still apply.
+# As with opencode, Codex runs commands without asking, apart from those rules: the
+# container is the boundary.
+approval_policy = "on-request"       # ask only when a rule says "prompt"
+sandbox_mode = "danger-full-access"  # no sandbox of Codex's own inside the container
